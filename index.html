@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="it"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;Gestione Partite di Calcio (Mobile)&lt;/title&gt;</p>
+<p class="p1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { font-family: Arial, sans-serif; margin: 5px; background: #f5f5f5; font-size:16px;}</p>
+<p class="p1">h1,h2,h3 { text-align:center; margin:5px 0; }</p>
+<p class="p1">.container { display:flex; flex-direction:column; gap:10px; }</p>
+<p class="p1">.team, .summary, .notes, .saved { background:white; padding:10px; border-radius:8px; box-shadow:0 0 5px rgba(0,0,0,0.2);}</p>
+<p class="p1">ul { list-style:none; padding:0; margin:5px 0;}</p>
+<p class="p1">li { margin:5px 0; display:flex; justify-content:space-between; flex-wrap:wrap;}</p>
+<p class="p1">li div { display:flex; gap:5px; flex-wrap:wrap;}</p>
+<p class="p1">input, textarea, button { font-size:16px; }</p>
+<p class="p1">input, textarea { width:100%; padding:8px; margin:5px 0; box-sizing:border-box; }</p>
+<p class="p1">textarea { resize: vertical; height:80px; }</p>
+<p class="p1">button { padding:12px; border-radius:6px; border:none; flex:1; cursor:pointer; margin:2px 0; }</p>
+<p class="p1">#downloadBtn, #newMatchBtn { display:block; margin:10px auto; padding:14px 0; font-size:18px; width:90%; }</p>
+<p class="p1">.scoreboard { text-align:center; font-size:22px; font-weight:bold; margin:10px 0; }</p>
+<p class="p1">@media(min-width:600px){ .container{flex-direction:row; justify-content:space-around;} .team{width:45%;} }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;h1&gt;Gestione Partite di Calcio&lt;/h1&gt;</p>
+<p class="p1">&lt;div style="text-align:center;"&gt;</p>
+<p class="p1">&lt;button id="newMatchBtn" onclick="newMatch()"&gt;Nuova Partita&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="scoreboard" id="scoreboard"&gt;0 - 0&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="team" id="teamA"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;input type="text" id="teamNameA" placeholder="Nome Squadra A" oninput="updateScore()"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="teamFormAStart" placeholder="Modulo Iniziale" oninput="updateScore()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="teamFormAEnd" placeholder="Modulo Finale" oninput="updateScore()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="playerNumberA" placeholder="Numero maglia" min="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="playerNameA" placeholder="Nome giocatore"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="addPlayer('A')"&gt;Aggiungi Giocatore&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;ul id="listA"&gt;&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="team" id="teamB"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;input type="text" id="teamNameB" placeholder="Nome Squadra B" oninput="updateScore()"&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="teamFormBStart" placeholder="Modulo Iniziale" oninput="updateScore()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="teamFormBEnd" placeholder="Modulo Finale" oninput="updateScore()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="playerNumberB" placeholder="Numero maglia" min="1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="playerNameB" placeholder="Nome giocatore"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button onclick="addPlayer('B')"&gt;Aggiungi Giocatore&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;ul id="listB"&gt;&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="notes"&gt;</p>
+<p class="p1">&lt;h2&gt;Note Partita&lt;/h2&gt;</p>
+<p class="p1">&lt;textarea id="matchNotes" placeholder="Scrivi qui le note..."&gt;&lt;/textarea&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="summary" id="finale"&gt;</p>
+<p class="p1">&lt;h2&gt;Riepilogo Partita&lt;/h2&gt;</p>
+<p class="p1">&lt;div id="tabellino"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;button id="downloadBtn" onclick="downloadPDF()"&gt;Scarica PDF&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="saved"&gt;</p>
+<p class="p1">&lt;h2&gt;Partite Salvate&lt;/h2&gt;</p>
+<p class="p1">&lt;ul id="savedList"&gt;&lt;/ul&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let scoreA=0, scoreB=0;</p>
+<p class="p1">let eventi=[], players={A:[],B:[]};</p>
+<p class="p1">let savedMatches=[];</p>
+<p class="p2"><br></p>
+<p class="p1">function getTeamName(team){return document.getElementById("teamName"+team).value.trim()||"Squadra "+team;}</p>
+<p class="p1">function getTeamForm(team,timing){return document.getElementById("teamForm"+team+timing).value.trim()||"-";}</p>
+<p class="p1">function getNotes(){return document.getElementById("matchNotes").value.trim();}</p>
+<p class="p1">function updateScore(){document.getElementById("tabellino").innerHTML=""; updateSummary(); document.getElementById("scoreboard").innerText=`${getTeamName("A")} ${scoreA} - ${scoreB} ${getTeamName("B")}`;}</p>
+<p class="p2"><br></p>
+<p class="p1">function addPlayer(team){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let number=document.getElementById("playerNumber"+team).value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let name=document.getElementById("playerName"+team).value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!name||!number) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>players[team].push({numero:number, nome:name});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let li=document.createElement("li");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>li.innerHTML=`#${number} ${name} &lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="goal('${team}','${name}')"&gt;⚽ Gol&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="yellowCard(this,'${team}','${name}')"&gt;🟨 Ammonizione&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="redCard(this,'${team}','${name}')"&gt;🟥 Espulsione&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("list"+team).appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerNumber"+team).value="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("playerName"+team).value="";</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function askMinute(){let min=prompt("Minuto?");return min&amp;&amp;!isNaN(min)?parseInt(min):null;}</p>
+<p class="p1">function goal(team,player){let min=askMinute();if(min===null)return;team==="A"?scoreA++:scoreB++;eventi.push({tipo:"Gol",squadra:team,giocatore:player,minuto:min});updateSummary();}</p>
+<p class="p1">function yellowCard(btn,team,player){let min=askMinute();if(min===null)return;btn.parentElement.parentElement.style.background="yellow";eventi.push({tipo:"Ammonizione",squadra:team,giocatore:player,minuto:min});updateSummary();}</p>
+<p class="p1">function redCard(btn,team,player){let min=askMinute();if(min===null)return;btn.parentElement.parentElement.style.background="red";eventi.push({tipo:"Espulsione",squadra:team,giocatore:player,minuto:min});updateSummary();}</p>
+<p class="p2"><br></p>
+<p class="p1">function updateSummary(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let nameA=getTeamName("A"), nameB=getTeamName("B");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let formAStart=getTeamForm("A","Start"), formAEnd=getTeamForm("A","End");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let formBStart=getTeamForm("B","Start"), formBEnd=getTeamForm("B","End");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let tab=`&lt;p&gt;${nameA} (${formAStart} → ${formAEnd}) ${scoreA} - ${scoreB} (${formBStart} → ${formBEnd}) ${nameB}&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tab+=`&lt;h3&gt;Giocatori ${nameA}&lt;/h3&gt;`; players['A'].forEach(p=&gt;tab+=`#${p.numero} ${p.nome}&lt;br&gt;`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tab+=`&lt;h3&gt;Giocatori ${nameB}&lt;/h3&gt;`; players['B'].forEach(p=&gt;tab+=`#${p.numero} ${p.nome}&lt;br&gt;`);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>["Gol","Ammonizione","Espulsione"].forEach(t=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let evs=eventi.filter(e=&gt;e.tipo===t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(evs.length&gt;0){tab+=`&lt;h3&gt;${t==='Gol'?'Marcatori':t+'s'}&lt;/h3&gt;`; evs.forEach(ev=&gt;tab+=`${ev.giocatore} (${ev.squadra==='A'?nameA:nameB}) ${ev.minuto}'&lt;br&gt;`);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let notes=getNotes(); if(notes) tab+=`&lt;h3&gt;Note&lt;/h3&gt;${notes.replace(/\n/g,"&lt;br&gt;")}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("tabellino").innerHTML=tab;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function saveCurrentMatch(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(players['A'].length===0 &amp;&amp; players['B'].length===0) return null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let match={nameA:getTeamName("A"), nameB:getTeamName("B"),</p>
+<p class="p1"><span class="Apple-converted-space">             </span>formAStart:getTeamForm("A","Start"), formAEnd:getTeamForm("A","End"),</p>
+<p class="p1"><span class="Apple-converted-space">             </span>formBStart:getTeamForm("B","Start"), formBEnd:getTeamForm("B","End"),</p>
+<p class="p1"><span class="Apple-converted-space">             </span>players:JSON.parse(JSON.stringify(players)), eventi:JSON.parse(JSON.stringify(eventi)),</p>
+<p class="p1"><span class="Apple-converted-space">             </span>notes:getNotes(), date:new Date().toLocaleString()};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>savedMatches.push(match);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem("savedMatches",JSON.stringify(savedMatches));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderSavedList();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function newMatch(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(confirm("Vuoi salvare la partita corrente?")) saveCurrentMatch();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>scoreA=0; scoreB=0; eventi=[]; players={A:[],B:[]};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["listA","listB"].forEach(id=&gt;document.getElementById(id).innerHTML="");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["teamNameA","teamNameB","teamFormAStart","teamFormAEnd","teamFormBStart","teamFormBEnd","playerNumberA","playerNameA","playerNumberB","playerNameB","matchNotes"].forEach(id=&gt;document.getElementById(id).value="");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateScore();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderSavedList(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let ul=document.getElementById("savedList"); ul.innerHTML="";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>savedMatches.forEach((m,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let li=document.createElement("li");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>li.innerHTML=`${m.date} - ${m.nameA} vs ${m.nameB} &lt;button onclick="downloadSavedPDF(${i})"&gt;Scarica PDF&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ul.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function downloadPDF(){ saveCurrentMatch(); downloadSavedPDF(savedMatches.length-1); }</p>
+<p class="p2"><br></p>
+<p class="p1">async function downloadSavedPDF(index){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const { jsPDF } = window.jspdf; const doc=new jsPDF();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let m=savedMatches[index];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>doc.setFontSize(18); doc.text("Tabellino Partita",20,20);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>doc.setFontSize(12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>doc.text(`Risultato: ${m.nameA} (${m.formAStart} → ${m.formAEnd}) ${m.eventi.filter(e=&gt;e.squadra==='A'&amp;&amp;e.tipo==='Gol').length} - ${m.eventi.filter(e=&gt;e.squadra==='B'&amp;&amp;e.tipo==='Gol').length} (${m.formBStart} → ${m.formBEnd}) ${m.nameB}`,20,40);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let y=60;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["A","B"].forEach(team=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFont(undefined,"bold"); doc.text(`Giocatori ${team==='A'?m.nameA:m.nameB}`,20,y); y+=10; doc.setFont(undefined,"normal");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>m.players[team].forEach(p=&gt;{doc.text(`#${p.numero} ${p.nome}`,25,y); y+=8;}); y+=5;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["Gol","Ammonizione","Espulsione"].forEach(t=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let evs=m.eventi.filter(e=&gt;e.tipo===t);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(evs.length&gt;0){doc.setFont(undefined,"bold"); doc.text(t==='Gol'?'Marcatori':t+'s',20,y); y+=10; doc.setFont(undefined,"normal");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>evs.forEach(ev=&gt;{doc.text(`${ev.giocatore} (${ev.squadra==='A'?m.nameA:m.nameB}) ${ev.minuto}'`,25,y); y+=8;}); y+=5;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(m.notes){doc.setFont(undefined,"bold"); doc.text("Note",20,y); y+=10; doc.setFont(undefined,"normal");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>m.notes.split("\n").forEach(line=&gt;{doc.text(line,25,y); y+=8;});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>doc.save(`partita_${m.nameA}_vs_${m.nameB}.pdf`);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.onload=()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let saved=localStorage.getItem("savedMatches");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(saved) savedMatches=JSON.parse(saved); renderSavedList();</p>
+<p class="p1">};</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
